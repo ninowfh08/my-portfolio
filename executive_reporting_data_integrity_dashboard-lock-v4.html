@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niño Dermie S. Cagas | BI &amp; Reporting Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgBase: '#1a1c1e',
+            surface: '#232629',
+            surfaceHover: '#2a2e32',
+            borderSubtle: '#32363a',
+            accentGold: '#b09e80',
+            accentGoldHover: '#c4b396',
+            textPrimary: '#eceae6',
+            textMuted: '#9a9d9f',
+            statusMatched: '#4e9a76',
+            statusFlagged: '#d4a259',
+            statusAction: '#c75d5d',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root { color-scheme: dark; }
+
+    html, body {
+      background-color: #1a1c1e;
+      color: #eceae6;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #1a1c1e; }
+    ::-webkit-scrollbar-thumb { background: #32363a; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #474c52; }
+
+    #auditDrawerBackdrop { transition: opacity 0.2s ease; }
+    #auditDrawerPanel { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    .slicer-btn-active {
+      background-color: #b09e80 !important;
+      color: #1a1c1e !important;
+      border-color: #b09e80 !important;
+      font-weight: 600;
+    }
+
+    #toast { transition: opacity 0.25s ease, transform 0.25s ease; }
+
+    body {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    input, textarea, select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+
+    .print-watermark { display: none; }
+
+    @media print {
+      @page { size: landscape; margin: 8mm; }
+      body {
+        background-color: #1a1c1e !important;
+        color: #eceae6 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        font-size: 11px !important;
+      }
+      .no-print { display: none !important; }
+      .print-break-avoid { break-inside: avoid; page-break-inside: avoid; }
+      .print-compact-p { padding: 10px !important; }
+      .table-scroll-container { max-height: none !important; overflow: visible !important; }
+      canvas { max-height: 170px !important; }
+      .print-watermark {
+        display: flex !important;
+        position: fixed;
+        inset: 0;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        z-index: 9999;
+        transform: rotate(-28deg);
+        font-size: 36px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: rgba(176, 158, 128, 0.12) !important;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-bgBase text-textPrimary antialiased selection:bg-accentGold selection:text-bgBase">
+  <div class="print-watermark" aria-hidden="true">
+    Portfolio Demo &copy; Niño Dermie S. Cagas &bull; ninowfh08.github.io
+  </div>
+
+  <div class="mx-auto max-w-[1440px] px-3 sm:px-5 lg:px-6 py-4 space-y-4">
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-3 border-b border-borderSubtle">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-surface border border-borderSubtle flex items-center justify-center shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="13" width="4" height="8" rx="1" fill="#b09e80"/>
+            <rect x="10" y="8" width="4" height="13" rx="1" fill="#eceae6" fill-opacity="0.85"/>
+            <rect x="17" y="3" width="4" height="18" rx="1" fill="#b09e80" fill-opacity="0.65"/>
+            <path d="M4 9L11 4L18 6" stroke="#c4b396" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-semibold tracking-tight text-textPrimary leading-tight">
+            Niño Dermie S. Cagas <span class="text-borderSubtle font-normal mx-1">|</span> <span class="text-accentGold font-medium">BI &amp; Reporting Portfolio</span>
+          </h1>
+          <p class="text-xs text-textMuted">
+            Executive Reporting &amp; Data Integrity Dashboard &middot; Global Operations (AU &middot; NZ &middot; NA &middot; PH) &middot; FY 2026
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 no-print shrink-0">
+        <span id="datasetBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-surface border border-borderSubtle text-textMuted">
+          <span id="datasetDot" class="w-1.5 h-1.5 rounded-full bg-statusMatched"></span>
+          <span id="datasetBadgeText">Demo Data (20 rows)</span>
+        </span>
+        <button id="btnResetDemo" type="button" class="hidden px-2.5 py-1.5 rounded-md text-xs font-medium bg-statusAction/15 border border-statusAction/40 text-statusAction hover:bg-statusAction/25 transition-colors cursor-pointer">
+          Reset to Demo Data
+        </button>
+        <button id="btnResetFilters" type="button" class="px-3 py-1.5 rounded-md text-xs font-medium bg-surface border border-borderSubtle text-textMuted hover:text-textPrimary hover:bg-surfaceHover transition-colors cursor-pointer">
+          Reset Slicers
+        </button>
+        <button id="btnUploadData" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-surface border border-accentGold/60 text-accentGold hover:bg-accentGold/10 transition-colors cursor-pointer">
+          Upload Data
+        </button>
+        <button id="btnPrint" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-surface border border-borderSubtle text-textPrimary hover:border-accentGold hover:bg-surfaceHover transition-colors cursor-pointer">
+          Print Report
+        </button>
+        <button id="btnExportCsv" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-accentGold text-bgBase hover:bg-accentGoldHover transition-colors cursor-pointer">
+          Export CSV
+        </button>
+      </div>
+    </header>
+
+    <!-- Slicers -->
+    <section aria-label="Dashboard Filters" class="bg-surface border border-borderSubtle rounded-lg p-3 print-compact-p">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
+        <div class="lg:col-span-5">
+          <label class="block text-[11px] font-medium uppercase tracking-wider text-textMuted mb-1.5">Region Slicer</label>
+          <div id="regionSlicerGroup" class="flex flex-wrap gap-1.5">
+            <button type="button" data-region="ALL" class="slicer-btn slicer-btn-active px-2.5 py-1 rounded text-xs border border-borderSubtle bg-bgBase text-textMuted hover:text-textPrimary transition-colors cursor-pointer">All Regions</button>
+            <button type="button" data-region="AU" class="slicer-btn px-2.5 py-1 rounded text-xs border border-borderSubtle bg-bgBase text-textMuted hover:text-textPrimary transition-colors cursor-pointer">Australia (AU)</button>
+            <button type="button" data-region="NZ" class="slicer-btn px-2.5 py-1 rounded text-xs border border-borderSubtle bg-bgBase text-textMuted hover:text-textPrimary transition-colors cursor-pointer">New Zealand (NZ)</button>
+            <button type="button" data-region="NA" class="slicer-btn px-2.5 py-1 rounded text-xs border border-borderSubtle bg-bgBase text-textMuted hover:text-textPrimary transition-colors cursor-pointer">North America (NA)</button>
+            <button type="button" data-region="PH" class="slicer-btn px-2.5 py-1 rounded text-xs border border-borderSubtle bg-bgBase text-textMuted hover:text-textPrimary transition-colors cursor-pointer">Philippines (PH)</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2">
+          <label for="periodFilter" class="block text-[11px] font-medium uppercase tracking-wider text-textMuted mb-1.5">Period</label>
+          <select id="periodFilter" class="w-full px-2.5 py-1.5 rounded text-xs bg-bgBase border border-borderSubtle text-textPrimary focus:outline-none focus:border-accentGold cursor-pointer">
+            <option value="FY2026">Full Year 2026</option>
+            <option value="Q1 2026">Q1 2026</option>
+            <option value="Q2 2026">Q2 2026</option>
+            <option value="Q3 2026">Q3 2026</option>
+            <option value="Q4 2026">Q4 2026</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-3">
+          <label for="streamFilter" class="block text-[11px] font-medium uppercase tracking-wider text-textMuted mb-1.5">Department / Stream</label>
+          <select id="streamFilter" class="w-full px-2.5 py-1.5 rounded text-xs bg-bgBase border border-borderSubtle text-textPrimary focus:outline-none focus:border-accentGold cursor-pointer">
+            <option value="ALL">All Streams</option>
+            <option value="Financial Reporting">Financial Reporting</option>
+            <option value="Client Operations">Client Operations</option>
+            <option value="Accounts Reconciliation">Accounts Reconciliation</option>
+            <option value="Payroll & Billing">Payroll &amp; Billing</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-2 no-print">
+          <label for="searchInput" class="block text-[11px] font-medium uppercase tracking-wider text-textMuted mb-1.5">Quick Search</label>
+          <input id="searchInput" type="text" placeholder="Report ID, note..." class="w-full px-2.5 py-1.5 rounded text-xs bg-bgBase border border-borderSubtle text-textPrimary placeholder-textMuted focus:outline-none focus:border-accentGold" />
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section aria-label="Key Performance Indicators" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 print-break-avoid">
+      <div class="bg-surface border border-borderSubtle rounded-lg p-3.5 flex flex-col justify-between print-compact-p">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-medium text-textMuted">Total Reconciled Volume</span>
+          <span id="kpiVolumeDelta" class="text-[11px] font-medium tabular-nums px-1.5 py-0.5 rounded bg-statusMatched/15 text-statusMatched">+4.2% YoY</span>
+        </div>
+        <div id="kpiVolume" class="text-2xl font-bold tabular-nums text-textPrimary mt-2">$0</div>
+        <div id="kpiVolumeSub" class="text-[11px] text-textMuted mt-1 tabular-nums">Across 0 report packages</div>
+      </div>
+
+      <div class="bg-surface border border-borderSubtle rounded-lg p-3.5 flex flex-col justify-between print-compact-p">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-medium text-textMuted">Data Accuracy Rate</span>
+          <span id="kpiAccuracyBadge" class="text-[11px] font-medium tabular-nums px-1.5 py-0.5 rounded bg-statusMatched/15 text-statusMatched">Target ≥99.5%</span>
+        </div>
+        <div id="kpiAccuracy" class="text-2xl font-bold tabular-nums text-textPrimary mt-2">0.00%</div>
+        <div id="kpiAccuracySub" class="text-[11px] text-textMuted mt-1 tabular-nums">Verified against source ledgers</div>
+      </div>
+
+      <div class="bg-surface border border-borderSubtle rounded-lg p-3.5 flex flex-col justify-between print-compact-p">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-medium text-textMuted">Discrepancies Flagged</span>
+          <span id="kpiDiscrepancyRate" class="text-[11px] font-medium tabular-nums px-1.5 py-0.5 rounded bg-statusFlagged/15 text-statusFlagged">0% Resolved</span>
+        </div>
+        <div id="kpiDiscrepancies" class="text-2xl font-bold tabular-nums text-textPrimary mt-2">0 / 0</div>
+        <div id="kpiDiscrepancySub" class="text-[11px] text-textMuted mt-1 tabular-nums">Resolved vs. total flagged</div>
+      </div>
+
+      <div class="bg-surface border border-borderSubtle rounded-lg p-3.5 flex flex-col justify-between print-compact-p">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-medium text-textMuted">On-Time Report Delivery</span>
+          <span id="kpiSlaBadge" class="text-[11px] font-medium tabular-nums px-1.5 py-0.5 rounded bg-accentGold/15 text-accentGold">SLA 98.0%</span>
+        </div>
+        <div id="kpiSla" class="text-2xl font-bold tabular-nums text-textPrimary mt-2">0.0%</div>
+        <div id="kpiSlaSub" class="text-[11px] text-textMuted mt-1 tabular-nums">Night shift PHT handover cadence</div>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section aria-label="Visual Analytics" class="grid grid-cols-1 lg:grid-cols-12 gap-3 print-break-avoid">
+      <div class="lg:col-span-8 bg-surface border border-borderSubtle rounded-lg p-3.5 print-compact-p flex flex-col">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+          <div>
+            <h2 class="text-sm font-semibold text-textPrimary">Monthly Actual vs. Target Reporting Volume</h2>
+            <p class="text-[11px] text-textMuted">Reconciled ledger volume ($ USD) with target baseline &amp; variance trend</p>
+          </div>
+          <span id="chart1Scope" class="text-[11px] font-medium text-accentGold tabular-nums">FY 2026 &middot; All Regions</span>
+        </div>
+        <div class="relative h-[220px] sm:h-[250px] w-full">
+          <canvas id="volumeChart"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 bg-surface border border-borderSubtle rounded-lg p-3.5 print-compact-p flex flex-col">
+        <div class="mb-2">
+          <h2 class="text-sm font-semibold text-textPrimary">Discrepancies by Root Cause</h2>
+          <p class="text-[11px] text-textMuted">Count of flagged items by variance driver</p>
+        </div>
+        <div class="relative h-[220px] sm:h-[250px] w-full">
+          <canvas id="rootCauseChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Executive Insights -->
+    <section aria-label="Executive Insights" class="bg-surface border border-borderSubtle rounded-lg p-3.5 print-compact-p print-break-avoid">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-1.5 h-4 rounded-full bg-accentGold inline-block"></span>
+        <h2 class="text-sm font-semibold text-textPrimary">Executive Summary &amp; Plain-Language Insights</h2>
+        <span class="text-[11px] text-textMuted ml-auto hidden sm:inline">Dynamically generated from active slicers</span>
+      </div>
+      <ul id="insightsList" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs leading-relaxed text-textPrimary/90"></ul>
+    </section>
+
+    <!-- Audit Table -->
+    <section aria-label="Reconciliation Audit Table" class="bg-surface border border-borderSubtle rounded-lg overflow-hidden">
+      <div class="p-3.5 border-b border-borderSubtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div>
+          <h2 class="text-sm font-semibold text-textPrimary">Data Accuracy &amp; Reconciliation Audit Table</h2>
+          <p class="text-[11px] text-textMuted">Click any column header to sort &middot; Click any row to open the Audit Detail Drawer</p>
+        </div>
+        <div id="statusFilterGroup" class="flex flex-wrap items-center gap-1.5 no-print">
+          <button type="button" data-status="ALL" class="status-pill slicer-btn-active px-2.5 py-1 rounded-full text-[11px] font-medium border border-borderSubtle bg-bgBase text-textMuted hover:text-textPrimary cursor-pointer transition-colors">All (<span id="countAll">0</span>)</button>
+          <button type="button" data-status="Matched" class="status-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-borderSubtle bg-bgBase text-statusMatched hover:bg-statusMatched/10 cursor-pointer transition-colors">Matched (<span id="countMatched">0</span>)</button>
+          <button type="button" data-status="Variance Flagged" class="status-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-borderSubtle bg-bgBase text-statusFlagged hover:bg-statusFlagged/10 cursor-pointer transition-colors">Variance Flagged (<span id="countFlagged">0</span>)</button>
+          <button type="button" data-status="Action Required" class="status-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-borderSubtle bg-bgBase text-statusAction hover:bg-statusAction/10 cursor-pointer transition-colors">Action Required (<span id="countAction">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto table-scroll-container max-h-[420px] overflow-y-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="sticky top-0 z-10 bg-[#1e2124] border-b border-borderSubtle text-[11px] uppercase tracking-wider text-textMuted">
+            <tr>
+              <th data-sort="id" class="py-2.5 px-3 font-medium cursor-pointer hover:text-textPrimary select-none whitespace-nowrap">Report ID <span class="sort-ind"></span></th>
+              <th data-sort="period" class="py-2.5 px-3 font-medium cursor-pointer hover:text-textPrimary select-none whitespace-nowrap">Period <span class="sort-ind"></span></th>
+              <th data-sort="region" class="py-2.5 px-3 font-medium cursor-pointer hover:text-textPrimary select-none whitespace-nowrap">Region <span class="sort-ind"></span></th>
+              <th data-sort="stream" class="py-2.5 px-3 font-medium cursor-pointer hover:text-textPrimary select-none whitespace-nowrap">Stream <span class="sort-ind"></span></th>
+              <th data-sort="ledger" class="py-2.5 px-3 font-medium cursor-pointer hover:text-textPrimary select-none text-right whitespace-nowrap">Ledger ($) <span class="sort-ind"></span></th>
+              <th data-sort="reported" class="py-2.5 px-3 font-medium cursor-pointer hover:text-textPrimary select-none text-right whitespace-nowrap">Reported ($) <span class="sort-ind"></span></th>
+              <th data-sort="varianceUsd" class="py-2.5 px-3 font-medium cursor-pointer hover:text-textPrimary select-none text-right whitespace-nowrap">Variance ($) <span class="sort-ind"></span></th>
+              <th data-sort="variancePct" class="py-2.5 px-3 font-medium cursor-pointer hover:text-textPrimary select-none text-right whitespace-nowrap">Variance (%) <span class="sort-ind"></span></th>
+              <th data-sort="status" class="py-2.5 px-3 font-medium cursor-pointer hover:text-textPrimary select-none whitespace-nowrap">Status <span class="sort-ind"></span></th>
+              <th class="py-2.5 px-3 font-medium whitespace-nowrap">Analyst Note</th>
+            </tr>
+          </thead>
+          <tbody id="auditTableBody" class="divide-y divide-borderSubtle/60"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-2 text-[11px] text-textMuted">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-borderSubtle text-textPrimary/90 font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-accentGold"></span>
+        Portfolio Demo &copy; Niño Dermie S. Cagas &bull; <span class="text-accentGold">ninowfh08.github.io/my-portfolio</span>
+      </span>
+      <span>Simulated Global Accounting &amp; BI Reconciliation Dataset (FY 2026)</span>
+    </footer>
+  </div>
+
+  <!-- Audit Drawer -->
+  <div id="auditDrawer" class="fixed inset-0 z-50 hidden no-print" aria-modal="true" role="dialog" aria-labelledby="drawerTitle">
+    <div id="auditDrawerBackdrop" class="fixed inset-0 bg-black/60 opacity-0 backdrop-blur-[1px]"></div>
+    <aside id="auditDrawerPanel" class="fixed top-0 right-0 h-full w-full max-w-md bg-surface border-l border-borderSubtle shadow-2xl translate-x-full flex flex-col">
+      <div class="px-5 py-4 border-b border-borderSubtle flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="drawerReportId" class="text-sm font-bold text-accentGold tabular-nums">RPT-0000</span>
+            <span id="drawerStatusBadge" class="text-[11px] font-medium px-2 py-0.5 rounded-full">Matched</span>
+          </div>
+          <h3 id="drawerTitle" class="text-base font-semibold text-textPrimary mt-1">Reconciliation Audit Detail</h3>
+        </div>
+        <button id="btnCloseDrawer" type="button" class="p-1.5 rounded-md text-textMuted hover:text-textPrimary hover:bg-surfaceHover transition-colors cursor-pointer" aria-label="Close drawer">&times;</button>
+      </div>
+      <div class="p-5 overflow-y-auto flex-1 space-y-4 text-xs">
+        <div class="grid grid-cols-2 gap-3 bg-bgBase border border-borderSubtle rounded-lg p-3">
+          <div><span class="text-textMuted block text-[10px] uppercase tracking-wider">Region</span><span id="drawerRegion" class="font-medium text-textPrimary mt-0.5 block">-</span></div>
+          <div><span class="text-textMuted block text-[10px] uppercase tracking-wider">Period / Month</span><span id="drawerPeriod" class="font-medium text-textPrimary mt-0.5 block tabular-nums">-</span></div>
+          <div><span class="text-textMuted block text-[10px] uppercase tracking-wider">Department / Stream</span><span id="drawerStream" class="font-medium text-textPrimary mt-0.5 block">-</span></div>
+          <div><span class="text-textMuted block text-[10px] uppercase tracking-wider">SLA Delivery</span><span id="drawerSla" class="font-medium text-textPrimary mt-0.5 block">-</span></div>
+        </div>
+        <div class="bg-bgBase border border-borderSubtle rounded-lg divide-y divide-borderSubtle/60">
+          <div class="flex items-center justify-between px-3 py-2.5"><span class="text-textMuted">Source Ledger Amount</span><span id="drawerLedger" class="font-semibold text-textPrimary tabular-nums">$0.00</span></div>
+          <div class="flex items-center justify-between px-3 py-2.5"><span class="text-textMuted">Reported Amount (BI)</span><span id="drawerReported" class="font-semibold text-textPrimary tabular-nums">$0.00</span></div>
+          <div class="flex items-center justify-between px-3 py-2.5"><span class="text-textMuted">Net Variance ($)</span><span id="drawerVarUsd" class="font-semibold tabular-nums">$0.00</span></div>
+          <div class="flex items-center justify-between px-3 py-2.5"><span class="text-textMuted">Net Variance (%)</span><span id="drawerVarPct" class="font-semibold tabular-nums">0.00%</span></div>
+        </div>
+        <div class="bg-bgBase border border-borderSubtle rounded-lg p-3 space-y-2">
+          <div class="flex items-center justify-between"><span class="text-textMuted">Root Cause Category</span><span id="drawerRootCause" class="font-medium text-accentGold">-</span></div>
+          <div class="flex items-center justify-between"><span class="text-textMuted">Verification Status</span><span id="drawerResolved" class="font-medium text-textPrimary">-</span></div>
+          <div class="pt-2 border-t border-borderSubtle/60">
+            <span class="text-textMuted block text-[10px] uppercase tracking-wider mb-1">Analyst Note</span>
+            <p id="drawerNote" class="text-textPrimary leading-relaxed">-</p>
+          </div>
+        </div>
+      </div>
+      <div class="px-5 py-3 border-t border-borderSubtle bg-bgBase/60 flex justify-end">
+        <button id="btnDrawerDone" type="button" class="px-4 py-1.5 rounded-md text-xs font-semibold bg-accentGold text-bgBase hover:bg-accentGoldHover transition-colors cursor-pointer">Done</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Upload Modal -->
+  <div id="uploadModal" class="fixed inset-0 z-50 hidden no-print" aria-modal="true" role="dialog" aria-labelledby="uploadModalTitle">
+    <div id="uploadModalBackdrop" class="fixed inset-0 bg-black/65 backdrop-blur-[2px]"></div>
+    <div class="fixed inset-0 flex items-center justify-center p-3 sm:p-5 pointer-events-none">
+      <div class="pointer-events-auto w-full max-w-2xl bg-surface border border-borderSubtle rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+        <div class="px-5 py-4 border-b border-borderSubtle flex items-center justify-between gap-3">
+          <div>
+            <h3 id="uploadModalTitle" class="text-base font-semibold text-textPrimary">Upload &amp; Import Dataset</h3>
+            <p class="text-xs text-textMuted mt-0.5">Import CSV or JSON client-side.</p>
+          </div>
+          <button id="btnCloseUploadModal" type="button" class="p-1.5 rounded-md text-textMuted hover:text-textPrimary hover:bg-surfaceHover cursor-pointer" aria-label="Close upload modal">&times;</button>
+        </div>
+        <div class="p-5 overflow-y-auto space-y-4 text-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-bgBase border border-borderSubtle rounded-lg p-3">
+            <div>
+              <span class="font-medium text-textPrimary block">Need a test file?</span>
+              <span class="text-textMuted text-[11px]">Download a sample CSV template.</span>
+            </div>
+            <button id="btnDownloadTemplate" type="button" class="shrink-0 px-3 py-1.5 rounded-md text-xs font-medium bg-surface border border-accentGold/60 text-accentGold hover:bg-accentGold/10 cursor-pointer">Download Sample CSV Template</button>
+          </div>
+          <div id="dropZone" class="border-2 border-dashed border-borderSubtle hover:border-accentGold/70 rounded-xl p-6 text-center bg-bgBase/60 cursor-pointer">
+            <input id="fileInput" type="file" accept=".csv,.json,text/csv,application/json" class="hidden" />
+            <p class="text-sm font-medium text-textPrimary">Drag &amp; drop a <span class="text-accentGold">.CSV</span> or <span class="text-accentGold">.JSON</span> file here</p>
+            <p class="text-[11px] text-textMuted mt-1">or click to browse</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-bgBase border border-borderSubtle rounded-lg px-3.5 py-2.5">
+            <span class="text-textMuted font-medium uppercase tracking-wider text-[10px]">Import Mode</span>
+            <div class="flex items-center gap-4">
+              <label class="inline-flex items-center gap-2 cursor-pointer text-textPrimary"><input type="radio" name="importMode" value="replace" checked class="accent-[#b09e80]" /><span>Replace</span></label>
+              <label class="inline-flex items-center gap-2 cursor-pointer text-textPrimary"><input type="radio" name="importMode" value="append" class="accent-[#b09e80]" /><span>Append</span></label>
+            </div>
+          </div>
+          <div id="uploadError" class="hidden rounded-lg border border-statusAction/40 bg-statusAction/10 text-statusAction px-3 py-2 text-xs"></div>
+          <div id="uploadPreview" class="hidden space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-[11px] font-semibold uppercase tracking-wider text-accentGold">Live Preview</h4>
+              <span id="previewMeta" class="text-[11px] text-textMuted tabular-nums">0 rows detected</span>
+            </div>
+            <div id="mappingSummary" class="flex flex-wrap gap-1.5"></div>
+            <div class="overflow-x-auto border border-borderSubtle rounded-lg bg-bgBase max-h-44 overflow-y-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead class="sticky top-0 bg-[#1e2124] border-b border-borderSubtle text-textMuted">
+                  <tr>
+                    <th class="py-1.5 px-2.5 font-medium">ID</th>
+                    <th class="py-1.5 px-2.5 font-medium">Period</th>
+                    <th class="py-1.5 px-2.5 font-medium">Region</th>
+                    <th class="py-1.5 px-2.5 font-medium">Stream</th>
+                    <th class="py-1.5 px-2.5 font-medium text-right">Ledger</th>
+                    <th class="py-1.5 px-2.5 font-medium text-right">Reported</th>
+                    <th class="py-1.5 px-2.5 font-medium">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="previewTableBody" class="divide-y divide-borderSubtle/50"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="px-5 py-3 border-t border-borderSubtle bg-bgBase/60 flex items-center justify-end gap-2">
+          <button id="btnCancelUpload" type="button" class="px-3.5 py-1.5 rounded-md text-xs font-medium bg-surface border border-borderSubtle text-textMuted hover:text-textPrimary cursor-pointer">Cancel</button>
+          <button id="btnConfirmImport" type="button" disabled class="px-4 py-1.5 rounded-md text-xs font-semibold bg-accentGold text-bgBase hover:bg-accentGoldHover disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">Confirm Import</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-4 right-4 z-50 px-3.5 py-2 rounded-md bg-surface border border-accentGold/60 text-xs font-medium text-textPrimary shadow-xl opacity-0 translate-y-2 pointer-events-none no-print">Notification</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Set to `true` for live GitHub Pages deployment to HR.
+      const ENABLE_DOMAIN_LOCK = true;
+      const ALLOWED_HOSTS = ['ninowfh08.github.io'];
+
+      const escapeHtml = (str) => String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+      const showToast = (msg) => {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-2');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      };
+
+      const host = (window.location.hostname || '').toLowerCase();
+      const isFileProtocol = window.location.protocol === 'file:';
+      const isAllowed = !ENABLE_DOMAIN_LOCK || (
+        !isFileProtocol && ALLOWED_HOSTS.some(allowed => host === allowed || host.endsWith('.' + allowed))
+      );
+
+      if (!isAllowed) {
+        document.body.innerHTML = `
+          <div style="min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;background-color:#1a1c1e;color:#eceae6;font-family:'Inter',system-ui,sans-serif;padding:24px;text-align:center;">
+            <div style="max-width:460px;width:100%;background-color:#232629;border:1px solid #32363a;border-radius:12px;padding:32px;">
+              <h1 style="font-size:18px;font-weight:700;margin:0 0 8px;">Unauthorized Copy</h1>
+              <p style="font-size:13px;line-height:1.6;color:#9a9d9f;margin:0 0 20px;">
+                This portfolio demo is only authorized on <strong style="color:#b09e80;">ninowfh08.github.io</strong>.
+              </p>
+              <a href="https://ninowfh08.github.io/my-portfolio" style="display:inline-block;padding:10px 18px;border-radius:6px;background-color:#b09e80;color:#1a1c1e;font-size:12px;font-weight:600;text-decoration:none;">Visit Official Portfolio</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      document.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        showToast('Portfolio Demo Protected');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const key = (e.key || '').toLowerCase();
+        const mod = e.ctrlKey || e.metaKey;
+        if (e.key === 'F12' || e.keyCode === 123 || (mod && e.shiftKey && ['i', 'j', 'c'].includes(key)) || (mod && ['u', 's'].includes(key))) {
+          e.preventDefault();
+          showToast('Portfolio Demo Protected');
+          return false;
+        }
+        if (e.key === 'Escape') {
+          closeDrawer();
+          closeUploadModal();
+        }
+      });
+
+      const DEMO_DATA = [
+        { id: 'RPT-2601', period: 'Q1 2026', month: 'Jan', monthIdx: 0, region: 'AU', stream: 'Financial Reporting', ledger: 1420000, reported: 1420000, rootCause: 'None', status: 'Matched', resolved: true, onTime: true, note: 'Monthly P&L reconciled cleanly to GL.' },
+        { id: 'RPT-2602', period: 'Q1 2026', month: 'Jan', monthIdx: 0, region: 'NZ', stream: 'Payroll & Billing', ledger: 580000, reported: 579420, rootCause: 'Rounding Variance', status: 'Variance Flagged', resolved: true, onTime: true, note: 'Minor contractor rounding delta verified.' },
+        { id: 'RPT-2603', period: 'Q1 2026', month: 'Feb', monthIdx: 1, region: 'NA', stream: 'Accounts Reconciliation', ledger: 2150000, reported: 2138400, rootCause: 'Timing Difference', status: 'Variance Flagged', resolved: true, onTime: true, note: 'Wire settlement cleared post-cutoff.' },
+        { id: 'RPT-2604', period: 'Q1 2026', month: 'Feb', monthIdx: 1, region: 'PH', stream: 'Client Operations', ledger: 790000, reported: 790000, rootCause: 'None', status: 'Matched', resolved: true, onTime: true, note: 'Night-shift handover verified.' },
+        { id: 'RPT-2605', period: 'Q1 2026', month: 'Mar', monthIdx: 2, region: 'AU', stream: 'Accounts Reconciliation', ledger: 1680000, reported: 1669200, rootCause: 'Missing Source Entry', status: 'Action Required', resolved: false, onTime: false, note: 'AP invoice batch missing from staging feed.' },
+        { id: 'RPT-2606', period: 'Q2 2026', month: 'Apr', monthIdx: 3, region: 'NZ', stream: 'Financial Reporting', ledger: 940000, reported: 940000, rootCause: 'None', status: 'Matched', resolved: true, onTime: true, note: 'Zero variance tie-out.' },
+        { id: 'RPT-2607', period: 'Q2 2026', month: 'Apr', monthIdx: 3, region: 'NA', stream: 'Payroll & Billing', ledger: 1840000, reported: 1844500, rootCause: 'Currency FX', status: 'Variance Flagged', resolved: true, onTime: true, note: 'Spot rate refresh variance documented.' },
+        { id: 'RPT-2608', period: 'Q2 2026', month: 'May', monthIdx: 4, region: 'PH', stream: 'Financial Reporting', ledger: 860000, reported: 860000, rootCause: 'None', status: 'Matched', resolved: true, onTime: true, note: 'Cost allocation reconciled 100%.' },
+        { id: 'RPT-2609', period: 'Q2 2026', month: 'May', monthIdx: 4, region: 'AU', stream: 'Client Operations', ledger: 1290000, reported: 1290000, rootCause: 'None', status: 'Matched', resolved: true, onTime: true, note: 'Utilization metrics validated.' },
+        { id: 'RPT-2610', period: 'Q2 2026', month: 'Jun', monthIdx: 5, region: 'NA', stream: 'Accounts Reconciliation', ledger: 2310000, reported: 2292500, rootCause: 'Duplicate Entry', status: 'Action Required', resolved: false, onTime: false, note: 'Duplicate reversal escalated to GL team.' },
+        { id: 'RPT-2611', period: 'Q3 2026', month: 'Jul', monthIdx: 6, region: 'NZ', stream: 'Client Operations', ledger: 710000, reported: 710000, rootCause: 'None', status: 'Matched', resolved: true, onTime: true, note: 'Revenue schedule verified.' },
+        { id: 'RPT-2612', period: 'Q3 2026', month: 'Jul', monthIdx: 6, region: 'AU', stream: 'Payroll & Billing', ledger: 1520000, reported: 1516900, rootCause: 'Timing Difference', status: 'Variance Flagged', resolved: true, onTime: true, note: 'Accrual timing lag resolved.' },
+        { id: 'RPT-2613', period: 'Q3 2026', month: 'Aug', monthIdx: 7, region: 'PH', stream: 'Accounts Reconciliation', ledger: 980000, reported: 980000, rootCause: 'None', status: 'Matched', resolved: true, onTime: true, note: 'Intercompany clearing signed off.' },
+        { id: 'RPT-2614', period: 'Q3 2026', month: 'Aug', monthIdx: 7, region: 'NA', stream: 'Financial Reporting', ledger: 2480000, reported: 2475100, rootCause: 'Currency FX', status: 'Variance Flagged', resolved: true, onTime: true, note: 'FX revaluation within threshold.' },
+        { id: 'RPT-2615', period: 'Q3 2026', month: 'Sep', monthIdx: 8, region: 'AU', stream: 'Financial Reporting', ledger: 1760000, reported: 1760000, rootCause: 'None', status: 'Matched', resolved: true, onTime: true, note: 'Q3 pack published.' },
+        { id: 'RPT-2616', period: 'Q4 2026', month: 'Oct', monthIdx: 9, region: 'NZ', stream: 'Accounts Reconciliation', ledger: 1050000, reported: 1044700, rootCause: 'Missing Source Entry', status: 'Variance Flagged', resolved: true, onTime: true, note: 'Bank feed delay bridged.' },
+        { id: 'RPT-2617', period: 'Q4 2026', month: 'Oct', monthIdx: 9, region: 'PH', stream: 'Payroll & Billing', ledger: 910000, reported: 910000, rootCause: 'None', status: 'Matched', resolved: true, onTime: true, note: 'Accrual matched register.' },
+        { id: 'RPT-2618', period: 'Q4 2026', month: 'Nov', monthIdx: 10, region: 'NA', stream: 'Client Operations', ledger: 2040000, reported: 2039150, rootCause: 'Rounding Variance', status: 'Variance Flagged', resolved: true, onTime: true, note: 'Consolidation rounding adjusted.' },
+        { id: 'RPT-2619', period: 'Q4 2026', month: 'Nov', monthIdx: 10, region: 'AU', stream: 'Accounts Reconciliation', ledger: 1890000, reported: 1874800, rootCause: 'Timing Difference', status: 'Action Required', resolved: false, onTime: false, note: 'Amortization cutoff pending approval.' },
+        { id: 'RPT-2620', period: 'Q4 2026', month: 'Dec', monthIdx: 11, region: 'PH', stream: 'Financial Reporting', ledger: 1120000, reported: 1120000, rootCause: 'None', status: 'Matched', resolved: true, onTime: true, note: 'Year-end deck signed off.' }
+      ].map(r => {
+        const varianceUsd = r.reported - r.ledger;
+        const variancePct = r.ledger !== 0 ? (varianceUsd / r.ledger) * 100 : 0;
+        return { ...r, varianceUsd, variancePct };
+      });
+
+      const REGION_NAMES = { ALL: 'All Regions', AU: 'Australia (AU)', NZ: 'New Zealand (NZ)', NA: 'North America (NA)', PH: 'Philippines (PH)' };
+      const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      let currentData = DEMO_DATA.map(r => ({ ...r }));
+      let currentSourceLabel = `Demo Data (${DEMO_DATA.length} rows)`;
+      let isCustomData = false;
+      let pendingImportRows = null;
+      let pendingImportFileName = '';
+      let volumeChartInstance = null;
+      let rootCauseChartInstance = null;
+
+      const state = { region: 'ALL', period: 'FY2026', stream: 'ALL', search: '', statusPill: 'ALL', sortKey: 'id', sortDir: 'asc' };
+
+      const fmtUsd = (val, decimals = 0) => (val < 0 ? '-$' : '$') + Math.abs(val).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      const fmtCompactUsd = (val) => Math.abs(val) >= 1e6 ? `$${(val / 1e6).toFixed(2)}M` : Math.abs(val) >= 1e3 ? `$${(val / 1e3).toFixed(1)}K` : fmtUsd(val, 0);
+      const getStatusStyle = (status) => status === 'Matched'
+        ? 'bg-statusMatched/15 text-statusMatched border border-statusMatched/30'
+        : status === 'Variance Flagged'
+          ? 'bg-statusFlagged/15 text-statusFlagged border border-statusFlagged/30'
+          : 'bg-statusAction/15 text-statusAction border border-statusAction/30';
+
+      function getBaseFilteredData() {
+        const q = state.search.trim().toLowerCase();
+        return currentData.filter(r => {
+          if (state.region !== 'ALL' && r.region !== state.region) return false;
+          if (state.period !== 'FY2026' && r.period !== state.period) return false;
+          if (state.stream !== 'ALL' && r.stream !== state.stream) return false;
+          if (q && !`${r.id} ${r.period} ${r.region} ${r.stream} ${r.status} ${r.rootCause} ${r.note}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+
+      function getTableData(baseRows) {
+        const filtered = state.statusPill === 'ALL' ? baseRows.slice() : baseRows.filter(r => r.status === state.statusPill);
+        const mult = state.sortDir === 'asc' ? 1 : -1;
+        filtered.sort((a, b) => typeof a[state.sortKey] === 'number' && typeof b[state.sortKey] === 'number'
+          ? (a[state.sortKey] - b[state.sortKey]) * mult
+          : String(a[state.sortKey]).localeCompare(String(b[state.sortKey])) * mult);
+        return filtered;
+      }
+
+      function renderKPIs(rows) {
+        const totalLedger = rows.reduce((s, r) => s + r.ledger, 0);
+        const totalAbsVar = rows.reduce((s, r) => s + Math.abs(r.varianceUsd), 0);
+        const accuracy = totalLedger > 0 ? Math.max(0, (1 - totalAbsVar / totalLedger) * 100) : 100;
+        const flaggedRows = rows.filter(r => r.status !== 'Matched');
+        const resolvedFlagged = flaggedRows.filter(r => r.resolved).length;
+        const resolutionRate = flaggedRows.length > 0 ? (resolvedFlagged / flaggedRows.length) * 100 : 100;
+        const onTimeCount = rows.filter(r => r.onTime).length;
+        const slaRate = rows.length > 0 ? (onTimeCount / rows.length) * 100 : 100;
+
+        document.getElementById('kpiVolume').textContent = fmtCompactUsd(totalLedger);
+        document.getElementById('kpiVolumeSub').textContent = `Across ${rows.length} report package${rows.length === 1 ? '' : 's'}`;
+        document.getElementById('kpiAccuracy').textContent = `${accuracy.toFixed(2)}%`;
+        document.getElementById('kpiAccuracySub').textContent = `Net abs variance: ${fmtUsd(totalAbsVar, 0)}`;
+        document.getElementById('kpiDiscrepancies').textContent = `${resolvedFlagged} / ${flaggedRows.length}`;
+        document.getElementById('kpiDiscrepancyRate').textContent = `${resolutionRate.toFixed(0)}% Resolved`;
+        document.getElementById('kpiDiscrepancySub').textContent = `${flaggedRows.length - resolvedFlagged} open action item${(flaggedRows.length - resolvedFlagged) === 1 ? '' : 's'}`;
+        document.getElementById('kpiSla').textContent = `${slaRate.toFixed(1)}%`;
+        document.getElementById('kpiSlaSub').textContent = `${onTimeCount} of ${rows.length} delivered on time`;
+      }
+
+      function renderCharts(rows) {
+        if (typeof Chart === 'undefined') return;
+        document.getElementById('chart1Scope').textContent = `${state.period === 'FY2026' ? 'FY 2026' : state.period} · ${REGION_NAMES[state.region]}`;
+        const activeMonths = state.period === 'FY2026' ? MONTHS : MONTHS.filter((_, idx) =>
+          state.period === 'Q1 2026' ? idx <= 2 : state.period === 'Q2 2026' ? idx >= 3 && idx <= 5 : state.period === 'Q3 2026' ? idx >= 6 && idx <= 8 : idx >= 9
+        );
+        const actualByMonth = activeMonths.map(m => rows.filter(r => r.month === m).reduce((s, r) => s + r.reported, 0));
+        const targetByMonth = activeMonths.map(m => rows.filter(r => r.month === m).reduce((s, r) => s + r.ledger, 0));
+        const trendLine = actualByMonth.map((v, i) => i === 0 ? v : (actualByMonth[i - 1] + v) / 2);
+
+        if (volumeChartInstance) volumeChartInstance.destroy();
+        volumeChartInstance = new Chart(document.getElementById('volumeChart').getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: activeMonths,
+            datasets: [
+              { label: 'Target (Ledger)', data: targetByMonth, backgroundColor: 'rgba(154,157,159,0.28)', borderColor: '#9a9d9f', borderWidth: 1, borderRadius: 3 },
+              { label: 'Actual (Reported)', data: actualByMonth, backgroundColor: 'rgba(176,158,128,0.85)', borderColor: '#c4b396', borderWidth: 1, borderRadius: 3 },
+              { label: 'Rolling Trend', data: trendLine, type: 'line', borderColor: '#4e9a76', borderWidth: 2, pointRadius: 2.5, tension: 0.35, fill: false }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+            plugins: { legend: { position: 'top', align: 'end', labels: { color: '#9a9d9f', boxWidth: 10, font: { size: 11 } } } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: '#9a9d9f', font: { size: 11 } } },
+              y: { grid: { color: 'rgba(50,54,58,0.6)' }, ticks: { color: '#9a9d9f', font: { size: 10 }, callback: v => v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : `$${(v / 1e3).toFixed(0)}K` } }
+            }
+          }
+        });
+
+        const causes = ['Timing Difference', 'Rounding Variance', 'Missing Source Entry', 'Currency FX', 'Duplicate Entry'];
+        if (rootCauseChartInstance) rootCauseChartInstance.destroy();
+        rootCauseChartInstance = new Chart(document.getElementById('rootCauseChart').getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: causes,
+            datasets: [{ data: causes.map(c => rows.filter(r => r.rootCause === c).length), backgroundColor: ['#b09e80', '#4e9a76', '#d4a259', '#7a8b99', '#c75d5d'], borderRadius: 4, barThickness: 16 }]
+          },
+          options: {
+            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { beginAtZero: true, grid: { color: 'rgba(50,54,58,0.5)' }, ticks: { color: '#9a9d9f', stepSize: 1, font: { size: 10 } } },
+              y: { grid: { display: false }, ticks: { color: '#eceae6', font: { size: 11 } } }
+            }
+          }
+        });
+      }
+
+      function renderInsights(rows) {
+        const list = document.getElementById('insightsList');
+        if (!rows.length) {
+          list.innerHTML = `<li class="md:col-span-3 text-textMuted">No records match the current filters.</li>`;
+          return;
+        }
+        const regionStats = {};
+        rows.forEach(r => {
+          regionStats[r.region] = regionStats[r.region] || { ledger: 0, absVar: 0 };
+          regionStats[r.region].ledger += r.ledger;
+          regionStats[r.region].absVar += Math.abs(r.varianceUsd);
+        });
+        const [topRegion, topStat] = Object.entries(regionStats).sort((a, b) => ((1 - b[1].absVar / Math.max(1, b[1].ledger)) - (1 - a[1].absVar / Math.max(1, a[1].ledger))))[0];
+        const topAcc = topStat.ledger > 0 ? (1 - topStat.absVar / topStat.ledger) * 100 : 100;
+        const causeImpact = {};
+        rows.filter(r => r.rootCause !== 'None').forEach(r => { causeImpact[r.rootCause] = (causeImpact[r.rootCause] || 0) + Math.abs(r.varianceUsd); });
+        const topCause = Object.entries(causeImpact).sort((a, b) => b[1] - a[1])[0];
+        const openActions = rows.filter(r => r.status === 'Action Required');
+
+        list.innerHTML = `
+          <li class="bg-bgBase/60 border border-borderSubtle/70 rounded-md p-2.5"><span class="text-statusMatched font-semibold block mb-0.5">Top Performing Region</span><strong>${escapeHtml(REGION_NAMES[topRegion] || topRegion)}</strong> at <strong class="tabular-nums">${topAcc.toFixed(2)}%</strong> accuracy.</li>
+          <li class="bg-bgBase/60 border border-borderSubtle/70 rounded-md p-2.5"><span class="text-statusFlagged font-semibold block mb-0.5">Primary Variance Driver</span>${topCause ? `<strong>${escapeHtml(topCause[0])}</strong> (${fmtUsd(topCause[1], 0)} abs variance).` : 'Zero variance drivers in scope.'}</li>
+          <li class="bg-bgBase/60 border border-borderSubtle/70 rounded-md p-2.5"><span class="text-statusAction font-semibold block mb-0.5">Recommended Action</span>${openActions.length ? `Close <strong>${openActions.length}</strong> open item(s): ${escapeHtml(openActions.map(a => a.id).join(', '))}.` : 'No open escalations remaining.'}</li>
+        `;
+      }
+
+      function renderTable(baseRows) {
+        document.getElementById('countAll').textContent = baseRows.length;
+        document.getElementById('countMatched').textContent = baseRows.filter(r => r.status === 'Matched').length;
+        document.getElementById('countFlagged').textContent = baseRows.filter(r => r.status === 'Variance Flagged').length;
+        document.getElementById('countAction').textContent = baseRows.filter(r => r.status === 'Action Required').length;
+
+        const rows = getTableData(baseRows);
+        const tbody = document.getElementById('auditTableBody');
+        document.querySelectorAll('th[data-sort]').forEach(th => {
+          const ind = th.querySelector('.sort-ind');
+          ind.textContent = th.dataset.sort === state.sortKey ? (state.sortDir === 'asc' ? ' ▲' : ' ▼') : '';
+        });
+
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-textMuted">No audit records match the active filters.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = rows.map(r => {
+          const varColor = r.varianceUsd === 0 ? 'text-textMuted' : (r.status === 'Action Required' ? 'text-statusAction' : 'text-statusFlagged');
+          return `
+            <tr data-id="${escapeHtml(r.id)}" class="hover:bg-surfaceHover/90 transition-colors cursor-pointer group">
+              <td class="py-2 px-3 font-semibold text-accentGold tabular-nums whitespace-nowrap">${escapeHtml(r.id)}</td>
+              <td class="py-2 px-3 text-textMuted tabular-nums whitespace-nowrap">${escapeHtml(r.period)} (${escapeHtml(r.month)})</td>
+              <td class="py-2 px-3 text-textPrimary whitespace-nowrap">${escapeHtml(r.region)}</td>
+              <td class="py-2 px-3 text-textPrimary/90 whitespace-nowrap">${escapeHtml(r.stream)}</td>
+              <td class="py-2 px-3 text-right tabular-nums text-textPrimary whitespace-nowrap">${fmtUsd(r.ledger, 0)}</td>
+              <td class="py-2 px-3 text-right tabular-nums text-textPrimary whitespace-nowrap">${fmtUsd(r.reported, 0)}</td>
+              <td class="py-2 px-3 text-right tabular-nums font-medium whitespace-nowrap ${varColor}">${r.varianceUsd > 0 ? '+' : ''}${fmtUsd(r.varianceUsd, 0)}</td>
+              <td class="py-2 px-3 text-right tabular-nums whitespace-nowrap ${varColor}">${r.variancePct > 0 ? '+' : ''}${r.variancePct.toFixed(2)}%</td>
+              <td class="py-2 px-3 whitespace-nowrap"><span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-medium ${getStatusStyle(r.status)}">${escapeHtml(r.status)}</span></td>
+              <td class="py-2 px-3 text-textMuted max-w-[260px] truncate" title="${escapeHtml(r.note)}">${escapeHtml(r.note)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const drawer = document.getElementById('auditDrawer');
+      const drawerBackdrop = document.getElementById('auditDrawerBackdrop');
+      const drawerPanel = document.getElementById('auditDrawerPanel');
+
+      function openDrawer(recordId) {
+        const rec = currentData.find(r => r.id === recordId);
+        if (!rec) return;
+        document.getElementById('drawerReportId').textContent = rec.id;
+        const badge = document.getElementById('drawerStatusBadge');
+        badge.textContent = rec.status;
+        badge.className = `text-[11px] font-medium px-2 py-0.5 rounded-full ${getStatusStyle(rec.status)}`;
+        document.getElementById('drawerRegion').textContent = REGION_NAMES[rec.region] || rec.region;
+        document.getElementById('drawerPeriod').textContent = `${rec.period} (${rec.month})`;
+        document.getElementById('drawerStream').textContent = rec.stream;
+        document.getElementById('drawerSla').textContent = rec.onTime ? 'On-Time (Met SLA)' : 'Delayed (Escalated)';
+        document.getElementById('drawerLedger').textContent = fmtUsd(rec.ledger, 2);
+        document.getElementById('drawerReported').textContent = fmtUsd(rec.reported, 2);
+        document.getElementById('drawerVarUsd').textContent = `${rec.varianceUsd > 0 ? '+' : ''}${fmtUsd(rec.varianceUsd, 2)}`;
+        document.getElementById('drawerVarPct').textContent = `${rec.variancePct > 0 ? '+' : ''}${rec.variancePct.toFixed(2)}%`;
+        document.getElementById('drawerRootCause').textContent = rec.rootCause;
+        document.getElementById('drawerResolved').textContent = rec.resolved ? 'Verified & Resolved' : 'Open - Pending Sign-Off';
+        document.getElementById('drawerNote').textContent = rec.note;
+
+        drawer.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawerBackdrop.classList.replace('opacity-0', 'opacity-100');
+          drawerPanel.classList.replace('translate-x-full', 'translate-x-0');
+        });
+      }
+
+      function closeDrawer() {
+        if (drawer.classList.contains('hidden')) return;
+        drawerBackdrop.classList.replace('opacity-100', 'opacity-0');
+        drawerPanel.classList.replace('translate-x-0', 'translate-x-full');
+        setTimeout(() => drawer.classList.add('hidden'), 240);
+      }
+
+      function openUploadModal() { document.getElementById('uploadError').classList.add('hidden'); document.getElementById('uploadModal').classList.remove('hidden'); }
+      function closeUploadModal() { document.getElementById('uploadModal').classList.add('hidden'); document.getElementById('fileInput').value = ''; }
+
+      function parseCsvLine(line) {
+        const result = [];
+        let cur = '', q = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (q) {
+            if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+            else if (ch === '"') q = false;
+            else cur += ch;
+          } else if (ch === '"') q = true;
+          else if (ch === ',') { result.push(cur.trim()); cur = ''; }
+          else cur += ch;
+        }
+        result.push(cur.trim());
+        return result;
+      }
+
+      function toNum(val, fallback = 0) {
+        if (typeof val === 'number' && !Number.isNaN(val)) return val;
+        const n = parseFloat(String(val ?? '').replace(/[$,%\s,]/g, ''));
+        return Number.isNaN(n) ? fallback : n;
+      }
+
+      function handleFileSelected(file) {
+        if (!file) return;
+        const errBox = document.getElementById('uploadError');
+        const previewBox = document.getElementById('uploadPreview');
+        const confirmBtn = document.getElementById('btnConfirmImport');
+        errBox.classList.add('hidden');
+        confirmBtn.disabled = true;
+        pendingImportFileName = file.name;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            let headers = [], rawRows = [];
+            if (file.name.toLowerCase().endsWith('.json')) {
+              const parsed = JSON.parse(e.target.result);
+              rawRows = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.data) ? parsed.data : [parsed]);
+              if (!rawRows.length) throw new Error('JSON has no rows.');
+              headers = Object.keys(rawRows[0]);
+            } else {
+              const lines = e.target.result.replace(/\r\n/g, '\n').split('\n').filter(l => l.trim());
+              if (lines.length < 2) throw new Error('CSV needs headers and at least one row.');
+              headers = parseCsvLine(lines[0]);
+              rawRows = lines.slice(1).map(l => {
+                const vals = parseCsvLine(l);
+                return Object.fromEntries(headers.map((h, i) => [h, vals[i] ?? '']));
+              });
+            }
+
+            const findH = (pats) => headers.find(h => pats.some(p => h.toLowerCase().trim() === p)) || headers.find(h => pats.some(p => h.toLowerCase().includes(p)));
+            const mId = findH(['id', 'report id', 'report_id']), mPer = findH(['period', 'quarter']), mMon = findH(['month']), mReg = findH(['region', 'country']), mStr = findH(['stream', 'department']), mLed = findH(['ledger', 'target', 'budget']), mRep = findH(['reported', 'actual', 'amount']), mSt = findH(['status']), mNote = findH(['note', 'notes', 'comment']);
+
+            pendingImportRows = rawRows.map((raw, idx) => {
+              const id = (mId && raw[mId]) ? String(raw[mId]).trim() : `UPL-${String(idx + 1).padStart(4, '0')}`;
+              const period = (mPer && raw[mPer]) ? String(raw[mPer]).trim() : 'Q1 2026';
+              const monthRaw = (mMon && raw[mMon]) ? String(raw[mMon]).trim().slice(0, 3) : '';
+              const monthIdx = Math.max(0, MONTHS.findIndex(m => m.toLowerCase() === monthRaw.toLowerCase()));
+              const month = monthRaw && MONTHS.some(m => m.toLowerCase() === monthRaw.toLowerCase()) ? MONTHS[monthIdx] : MONTHS[idx % 12];
+              const regRaw = (mReg && raw[mReg]) ? String(raw[mReg]).trim().toUpperCase() : 'AU';
+              const region = ['AU', 'NZ', 'NA', 'PH'].includes(regRaw) ? regRaw : 'AU';
+              const stream = (mStr && raw[mStr]) ? String(raw[mStr]).trim() : 'Financial Reporting';
+              const ledger = mLed ? toNum(raw[mLed], 0) : (mRep ? toNum(raw[mRep], 0) : 0);
+              const reported = mRep ? toNum(raw[mRep], ledger) : ledger;
+              const varianceUsd = reported - ledger;
+              const variancePct = ledger !== 0 ? (varianceUsd / ledger) * 100 : 0;
+              const status = (mSt && ['Matched', 'Variance Flagged', 'Action Required'].includes(String(raw[mSt]).trim()))
+                ? String(raw[mSt]).trim()
+                : (Math.abs(variancePct) < 0.05 ? 'Matched' : Math.abs(variancePct) < 1 ? 'Variance Flagged' : 'Action Required');
+              const note = (mNote && raw[mNote]) ? String(raw[mNote]).trim() : `Imported from ${pendingImportFileName}.`;
+              return { id, period, month, monthIdx: MONTHS.indexOf(month), region, stream, ledger, reported, varianceUsd, variancePct, rootCause: status === 'Matched' ? 'None' : 'Timing Difference', status, resolved: status !== 'Action Required', onTime: status !== 'Action Required', note };
+            });
+
+            document.getElementById('previewMeta').textContent = `${pendingImportRows.length} rows detected`;
+            document.getElementById('previewTableBody').innerHTML = pendingImportRows.slice(0, 5).map(r => `
+              <tr>
+                <td class="py-1.5 px-2.5 text-accentGold font-medium tabular-nums">${escapeHtml(r.id)}</td>
+                <td class="py-1.5 px-2.5 text-textMuted tabular-nums">${escapeHtml(r.period)}</td>
+                <td class="py-1.5 px-2.5 text-textPrimary">${escapeHtml(r.region)}</td>
+                <td class="py-1.5 px-2.5 text-textPrimary/90 truncate max-w-[120px]">${escapeHtml(r.stream)}</td>
+                <td class="py-1.5 px-2.5 text-right tabular-nums text-textPrimary">${fmtUsd(r.ledger, 0)}</td>
+                <td class="py-1.5 px-2.5 text-right tabular-nums text-textPrimary">${fmtUsd(r.reported, 0)}</td>
+                <td class="py-1.5 px-2.5 text-textMuted">${escapeHtml(r.status)}</td>
+              </tr>
+            `).join('');
+            previewBox.classList.remove('hidden');
+            confirmBtn.disabled = false;
+          } catch (err) {
+            previewBox.classList.add('hidden');
+            errBox.textContent = `Could not parse file: ${err.message}`;
+            errBox.classList.remove('hidden');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function renderAll() {
+        const baseRows = getBaseFilteredData();
+        renderKPIs(baseRows);
+        renderCharts(baseRows);
+        renderInsights(baseRows);
+        renderTable(baseRows);
+        document.getElementById('datasetBadgeText').textContent = currentSourceLabel;
+        document.getElementById('datasetDot').className = `w-1.5 h-1.5 rounded-full ${isCustomData ? 'bg-accentGold' : 'bg-statusMatched'}`;
+        document.getElementById('btnResetDemo').classList.toggle('hidden', !isCustomData);
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('#regionSlicerGroup .slicer-btn').forEach(btn => btn.addEventListener('click', () => {
+          document.querySelectorAll('#regionSlicerGroup .slicer-btn').forEach(b => b.classList.remove('slicer-btn-active'));
+          btn.classList.add('slicer-btn-active');
+          state.region = btn.dataset.region;
+          renderAll();
+        }));
+        document.getElementById('periodFilter').addEventListener('change', e => { state.period = e.target.value; renderAll(); });
+        document.getElementById('streamFilter').addEventListener('change', e => { state.stream = e.target.value; renderAll(); });
+        document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; renderAll(); });
+        document.querySelectorAll('#statusFilterGroup .status-pill').forEach(pill => pill.addEventListener('click', () => {
+          document.querySelectorAll('#statusFilterGroup .status-pill').forEach(p => p.classList.remove('slicer-btn-active'));
+          pill.classList.add('slicer-btn-active');
+          state.statusPill = pill.dataset.status;
+          renderTable(getBaseFilteredData());
+        }));
+        document.querySelectorAll('th[data-sort]').forEach(th => th.addEventListener('click', () => {
+          const key = th.dataset.sort;
+          state.sortDir = state.sortKey === key && state.sortDir === 'asc' ? 'desc' : 'asc';
+          state.sortKey = key;
+          renderTable(getBaseFilteredData());
+        }));
+        document.getElementById('auditTableBody').addEventListener('click', e => {
+          const row = e.target.closest('tr[data-id]');
+          if (row) openDrawer(row.dataset.id);
+        });
+        document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
+        document.getElementById('btnDrawerDone').addEventListener('click', closeDrawer);
+        drawerBackdrop.addEventListener('click', closeDrawer);
+        document.getElementById('btnResetFilters').addEventListener('click', () => {
+          Object.assign(state, { region: 'ALL', period: 'FY2026', stream: 'ALL', search: '', statusPill: 'ALL', sortKey: 'id', sortDir: 'asc' });
+          document.getElementById('periodFilter').value = 'FY2026';
+          document.getElementById('streamFilter').value = 'ALL';
+          document.getElementById('searchInput').value = '';
+          document.querySelectorAll('#regionSlicerGroup .slicer-btn').forEach(b => b.classList.toggle('slicer-btn-active', b.dataset.region === 'ALL'));
+          document.querySelectorAll('#statusFilterGroup .status-pill').forEach(p => p.classList.toggle('slicer-btn-active', p.dataset.status === 'ALL'));
+          renderAll();
+          showToast('All slicers reset to default.');
+        });
+        document.getElementById('btnPrint').addEventListener('click', () => window.print());
+        document.getElementById('btnExportCsv').addEventListener('click', () => {
+          const rows = getTableData(getBaseFilteredData());
+          if (!rows.length) return showToast('No records to export.');
+          const headers = ['Report ID', 'Period', 'Month', 'Region', 'Stream', 'Ledger', 'Reported', 'Variance USD', 'Variance Pct', 'Status', 'Root Cause', 'Note'];
+          const lines = [headers.join(','), ...rows.map(r => [r.id, r.period, r.month, r.region, `"${r.stream}"`, r.ledger.toFixed(2), r.reported.toFixed(2), r.varianceUsd.toFixed(2), r.variancePct.toFixed(2), `"${r.status}"`, `"${r.rootCause}"`, `"${String(r.note).replace(/"/g, '""')}"`].join(','))];
+          const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = Object.assign(document.createElement('a'), { href: url, download: `Reconciliation_Audit_${state.region}.csv` });
+          document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+          showToast(`Exported ${rows.length} record(s).`);
+        });
+        document.getElementById('btnResetDemo').addEventListener('click', () => {
+          currentData = DEMO_DATA.map(r => ({ ...r }));
+          isCustomData = false;
+          currentSourceLabel = `Demo Data (${DEMO_DATA.length} rows)`;
+          renderAll();
+          showToast('Restored default demo dataset.');
+        });
+        document.getElementById('btnUploadData').addEventListener('click', openUploadModal);
+        document.getElementById('btnCloseUploadModal').addEventListener('click', closeUploadModal);
+        document.getElementById('btnCancelUpload').addEventListener('click', closeUploadModal);
+        document.getElementById('uploadModalBackdrop').addEventListener('click', closeUploadModal);
+        document.getElementById('dropZone').addEventListener('click', () => document.getElementById('fileInput').click());
+        document.getElementById('fileInput').addEventListener('change', e => handleFileSelected(e.target.files[0]));
+        document.getElementById('btnDownloadTemplate').addEventListener('click', () => {
+          const sample = 'Report ID,Period,Month,Region,Stream,Ledger,Reported,Status,Root Cause,Note\nTST-1001,Q1 2026,Jan,AU,Financial Reporting,1250000,1250000,Matched,None,Sample line';
+          const blob = new Blob([sample], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = Object.assign(document.createElement('a'), { href: url, download: 'sample_reporting_template.csv' });
+          document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        });
+        document.getElementById('btnConfirmImport').addEventListener('click', () => {
+          if (!pendingImportRows?.length) return;
+          const mode = document.querySelector('input[name="importMode"]:checked').value;
+          currentData = mode === 'append' ? currentData.concat(pendingImportRows) : pendingImportRows.map(r => ({ ...r }));
+          isCustomData = true;
+          currentSourceLabel = mode === 'append' ? `Uploaded + Appended (${currentData.length} rows)` : `Uploaded: ${pendingImportFileName} (${currentData.length} rows)`;
+          closeUploadModal();
+          renderAll();
+          showToast(`Imported ${pendingImportRows.length} row(s).`);
+        });
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
